@@ -1,4 +1,4 @@
-# APEX v0.1
+# APEX v0.2
 
 APEX is a research-grade lossless compressor built around an order-8 PPM model with exclusion backoff and a native rANS entropy coder.
 
@@ -70,23 +70,25 @@ Results on this machine:
 
 | Compressor | Compressed Size | Ratio | Compress Speed (MB/s) |
 |---|---:|---:|---:|
-| APEX | 192,085 | 0.2603 | 0.0394 |
+| APEX | 192,195 | 0.2604 | 0.6781 |
 | ZIP | 265,949 | 0.3603 | 19.3932 |
 | ZSTD 1 | 294,199 | 0.3986 | 215.5760 |
 | ZSTD 10 | 234,288 | 0.3174 | 35.8745 |
 | ZSTD 19 | 218,703 | 0.2963 | 4.5661 |
 | LZMA | 216,036 | 0.2927 | 3.9548 |
 
-APEX decompression speed on this run: `0.0394 MB/s`
+APEX decompression speed on this run: `0.4810 MB/s`
+
+Compared with the earlier published baseline, APEX compression speed improved from `0.012 MB/s` to `0.678 MB/s` while keeping the ratio effectively unchanged at `0.2603`.
 
 ## Honest Limitations
 
-APEX wins on ratio here, but it is nowhere near production speed.
+APEX wins on ratio here, but it is still far from production speed.
 
-- The current context pool is large and cache-unfriendly.
-- Every symbol still touches a lot of model state.
-- The data structures favor correctness and clarity over locality.
-- This is closer to a research prototype than a shipping compressor.
+- Exclusion bookkeeping still forces many sparse-entry intersections per symbol.
+- The context pool is large and remains cache-unfriendly.
+- The data structures now avoid some wasted per-byte work, but locality is still the main limiter.
+- This is still closer to a research prototype than a shipping compressor.
 
 In plain terms: the compression result is real, but the current implementation is not yet a practical replacement for ZIP or ZSTD.
 
@@ -95,6 +97,7 @@ In plain terms: the compression result is real, but the current implementation i
 - Ratio result: real
 - Round trip: verified
 - Full native C path: working
-- Performance gap: still dominated by memory architecture and locality
+- APEX v0.2 speedup: `56x` over the original native baseline
+- Performance gap: now dominated by exclusion intersections, memory architecture, and locality
 
 For a technical explanation of that gap, read [DESIGN.md](DESIGN.md). For the next engineering steps, read [ROADMAP.md](ROADMAP.md).
