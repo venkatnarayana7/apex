@@ -31,11 +31,11 @@ That makes this repository a useful baseline:
 
 ## Repository Layout
 
-- [src/apex_core.c](C:/Users/Intel/Downloads/Compressor/apex_v2/src/apex_core.c) contains the native hash map, PPM model, and rANS coder.
-- [src/setup.py](C:/Users/Intel/Downloads/Compressor/apex_v2/src/setup.py) builds the extension.
-- [benchmarks/bench.py](C:/Users/Intel/Downloads/Compressor/apex_v2/benchmarks/bench.py) builds and benchmarks everything with one command.
-- [DESIGN.md](C:/Users/Intel/Downloads/Compressor/apex_v2/DESIGN.md) explains the algorithmic design.
-- [ROADMAP.md](C:/Users/Intel/Downloads/Compressor/apex_v2/ROADMAP.md) lists the next engineering steps.
+- [src/apex_core.c](src/apex_core.c) contains the native hash map, PPM model, and rANS coder.
+- [src/setup.py](src/setup.py) builds the extension.
+- [benchmarks/bench.py](benchmarks/bench.py) builds and benchmarks everything with one command.
+- [DESIGN.md](DESIGN.md) explains the algorithmic design.
+- [ROADMAP.md](ROADMAP.md) lists the next engineering steps.
 
 ## One-Command Benchmark
 
@@ -63,7 +63,7 @@ Build requirement:
 
 Benchmark corpus:
 
-- [data/samples/pride_and_prejudice.txt](C:/Users/Intel/Downloads/Compressor/apex_v2/data/samples/pride_and_prejudice.txt)
+- [data/samples/pride_and_prejudice.txt](data/samples/pride_and_prejudice.txt)
 - Project Gutenberg, `738,046 bytes`
 
 Results on this machine:
@@ -97,4 +97,4 @@ In plain terms: the compression result is real, but the current implementation i
 - Full native C path: working
 - Performance gap: still dominated by memory architecture and locality
 
-For a technical explanation of that gap, read [DESIGN.md](C:/Users/Intel/Downloads/Compressor/apex_v2/DESIGN.md). For the next engineering steps, read [ROADMAP.md](C:/Users/Intel/Downloads/Compressor/apex_v2/ROADMAP.md).
+For a technical explanation of that gap, read [DESIGN.md](DESIGN.md). For the next engineering steps, read [ROADMAP.md](ROADMAP.md).
