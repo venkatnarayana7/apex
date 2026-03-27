@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.so
+*.dll
+*.obj
+*.lib
+*.exp
+
+src/build/
+benchmarks/.build/
+
